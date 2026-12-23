@@ -20,6 +20,10 @@ Go to [kern.ai.id](https://kern.ai.id), paste an address on Base, and press Insp
 GET https://kern.ai.id/api/scan?address=0xb4be85887d68a3dfdd5e9826a5b7744379fd34e4
 ```
 
+![A scan in progress on kern.ai.id, with the backend reading approvals and delegations from Base mainnet](assets/kern-scan-progress.jpg)
+
+A scan in progress: the address is entered, and the backend reads its approvals and delegations from Base mainnet before the verdict is returned.
+
 ![A live scan on kern.ai.id, from address entry to the CRITICAL verdict](assets/kern-scan-demo.gif)
 
 A live scan, start to verdict, of the case documented below.
@@ -102,10 +106,11 @@ A LOW verdict is scoped to the scan coverage; the response states that coverage 
 
 2. API: the same verdict as a machine-readable call for agents and tools.
 
-3. Live state: every scan reads Base mainnet as it stands now: approval and delegation events over a 30-day window, each allowance verified against the current onchain value. No stored reports.
+3. Live state: every scan reads Base mainnet as it stands now: approval events over a 30-day window and the delegation read from the account code, each allowance verified against the current onchain value. No stored reports.
 
 ## Documentation
 
+- [Whitepaper](docs/whitepaper.md): the full statement: the problem, what KERN checks, how a review works, the verdict rules, the coverage limits, the token and the utility layers.
 - [How the scanner works](docs/scanner.md): what a scan reads, the registry-scan method and its coverage limits, stated plainly.
 - [Methodology](docs/methodology.md): how one review is computed, step by step through the production code, including what a review does not check.
 - [EIP-7702 delegation](docs/eip-7702.md): what delegation is, how KERN detects it, and why it matters for agent wallets.
@@ -129,6 +134,12 @@ $KERN is live on Base via Clanker. Contract: `0x8F92d3054CA72D450a1657f443AEDcEa
 
 Tax is 3% on buys and sells: 2.5% to the project, 0.5% to Clanker. The project share funds the scanning infrastructure behind the scanner and its API.
 
+![The $KERN token image](assets/kern-token.jpg)
+
+The $KERN token image, also used as the project profile picture.
+
 ## Status
+
+$KERN launched on Base via Clanker on December 23, 2026. Contract: `0x8F92d3054CA72D450a1657f443AEDcEa845FcccC`
 
 KERN runs live on Base mainnet. The scanner and the API read current onchain state, and the statistics endpoint reports the scans the backend has actually served.
