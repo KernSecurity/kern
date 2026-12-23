@@ -2,6 +2,10 @@
 
 ## 2026-12-23
 
+- $KERN token launched on Base via Clanker. Contract: `0x8F92d3054CA72D450a1657f443AEDcEa845FcccC`. Tax is 3% on buys and sells: 2.5% to the project, 0.5% to Clanker.
+- Launch announced on X (@KernSecurity): a launch post and a scan workflow video post, each closing with the contract address. The X bio and the GitHub profile bio carry the contract, and the landing page at kern.ai.id carries it in the top bar.
+- Token section added to the README with the contract address and the tax split.
+- README updated after the launch: the Status section records the launch date and the contract, a scan in progress capture was added to "Run it", and the token image was added to the Token section.
 - New docs: Tokenomics (supply, market, the 3% tax split and the token's utility layers) and Roadmap (live, next and later, with the ground rules each stage ships under). Both are linked from the README documentation list.
 - GitHub profile picture set to the KERN token image.
 
