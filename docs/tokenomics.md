@@ -1,6 +1,6 @@
 # Tokenomics
 
-$KERN is the token of the KERN scanner on Base. This page states the launch parameters exactly as they are set in the launch contract, and what holding the token is for.
+$KERN is the token of the KERN scanner on Base. This page states the launch parameters exactly as they are set in the launch contract, and what holding the token is for. The full statement of the problem, the method and the token is the [whitepaper](whitepaper.md).
 
 ## Supply
 
