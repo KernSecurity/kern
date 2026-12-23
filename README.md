@@ -1,3 +1,5 @@
+![KERN](assets/kern-token.jpg)
+
 # KERN
 
 **Agent Quant Forensics.**
@@ -10,21 +12,31 @@ An agent that trades or operates onchain accumulates permissions over time: ERC-
 - X: https://x.com/kernsecurity
 - GitHub: https://github.com/kernsecurity/kern
 
+## The scanner, live
+
+![A live scan result on kern.ai.id](assets/kern-live-scan.jpg)
+
+A live scan on kern.ai.id. The result strip reports the account type, its ETH balance, its active approvals and any EIP-7702 delegation, read from Base mainnet at the current block.
+
+![Access review of a live scan](assets/kern-live-review.jpg)
+
+The access review for the same address: an EIP-7702 delegation and an unlimited WETH allowance to Permit2, each checked against the reference task profile. Verdict: CRITICAL.
+
 ## What is live
 
 - A public scanner on Base mainnet. Enter a wallet address and get a verdict built from its current onchain state: EIP-7702 delegation, ERC-20 approvals and Permit2 allowances, checked against the live allowance values.
 
 - Verdict levels: CRITICAL, HIGH, MEDIUM, LOW, with the findings behind each verdict listed in the response.
 
-- Scan statistics served by the same backend: scans served, unlimited approvals found, delegations found, current Base block.
+- Scan statistics served by the same backend: scans served, unique unlimited approvals found, unique delegations found, current Base block.
 
 ## What KERN is
 
 1. Public verdict: a free scan with no wallet connection required.
 
-2. API: the same verdict as a machine readable call for agents and tools.
+2. API: the same verdict as a machine-readable call for agents and tools.
 
-3. Continuous guard: ongoing monitoring of an agent permission surface, not a one time check.
+3. Live state: every scan reads Base mainnet as it stands now: approval and delegation events over a 30-day window, each allowance verified against the current onchain value. No stored reports.
 
 ## Documentation
 
