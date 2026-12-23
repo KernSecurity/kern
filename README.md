@@ -123,6 +123,12 @@ The scanner backend that runs in production is published under [src/](src/): the
 
 Changes are logged in [CHANGELOG.md](CHANGELOG.md).
 
+## Token
+
+$KERN is live on Base via Clanker. Contract: `0x8F92d3054CA72D450a1657f443AEDcEa845FcccC`
+
+Tax is 3% on buys and sells: 2.5% to the project, 0.5% to Clanker. The project share funds the scanning infrastructure behind the scanner and its API.
+
 ## Status
 
 KERN runs live on Base mainnet. The scanner and the API read current onchain state, and the statistics endpoint reports the scans the backend has actually served.
