@@ -8,21 +8,15 @@ The KERN scanner inspects one address on Base mainnet (chain id 8453) and report
 2. **ETH balance.** Returned as `ethBalance` and `balanceWei`.
 3. **Approvals.** ERC-20 `Approval` events and current `allowance()` values, plus allowances held inside the Permit2 contract.
 
-## Discovery: two strategies
+## Discovery: the registry-scan
 
-The scanner tries the strategies in order and reports which one produced the result in the `method` field.
+Every scan uses one method, reported in the `method` field as `registry-scan`. It reads through base-rpc.publicnode.com and combines three passes over a fixed registry of 25 contracts: 16 widely held Base assets and 9 known spender contracts. The three passes run concurrently.
 
-### A. full-log-scan
-
-A topic-filtered `eth_getLogs` over the `Approval` event for the owner across all ERC-20 contracts, served by the public Base endpoint at mainnet.base.org. That endpoint currently rejects `eth_getLogs` from the scanner host, so in practice scans fall through to strategy B. When strategy A is unavailable, the response says so in its `notes`.
-
-### B. registry-scan
-
-The production method today. It reads through base-rpc.publicnode.com and combines three passes over a fixed registry of 25 contracts: 16 widely held Base assets and 9 known spender contracts.
-
-- **Log pass.** `Approval` logs for the owner on the 16 registry assets over the last 30 days (1,296,000 blocks at 2 second block times, read in chunks of 50,000 blocks).
+- **Log pass.** `Approval` logs for the owner on the 16 registry assets over the last 30 days (1,296,000 blocks at 2 second block times, read in chunks of 50,000 blocks). The assets are queried in groups of up to 10 contract addresses per `eth_getLogs` call, the free endpoint's cap, so the window takes 2 x 26 calls instead of 16 x 26.
 - **Current-state matrix.** A direct `allowance()` check for every registry asset against every known spender: 16 x 9 pairs, read at the current block. This catches approvals whose events fall outside the log window.
 - **Permit2 pass.** `Approval` logs against the Permit2 contract itself, which cover any asset routed through Permit2, plus a direct Permit2 allowance check for the registry pairs, including each allowance's expiration. Expired allowances are dropped.
+
+A topic-filtered scan across all ERC-20 contracts is not possible on the free public endpoints: mainnet.base.org rate-limits `eth_getLogs` from the scanner host, and PublicNode requires an address filter. The registry is the boundary of the method, and the coverage section below states what that means.
 
 The registry assets are USDC, USDbC, WETH, DAI, USDT, EURC, cbBTC, AERO, DEGEN, BRETT, VIRTUAL, TOSHI, WELL, cbETH, wstETH and AIXBT. The known spenders are Permit2, the Uniswap Universal Router, Uniswap SwapRouter02, Uniswap V2 Router02, the Aerodrome Router, 1inch v6, CoW GPv2 Settlement, the LiFi Diamond and the Balancer Vault.
 
