@@ -112,6 +112,8 @@ A LOW verdict is scoped to the scan coverage; the response states that coverage 
 - [API](docs/api.md): endpoints, parameters, response structure and errors, with captured production responses.
 - [Verdict levels](docs/verdicts.md): the exact rule behind CRITICAL, HIGH, MEDIUM and LOW, and what each finding means.
 - [FAQ](docs/faq.md): short answers, limited to what the product actually does.
+- [Tokenomics](docs/tokenomics.md): the launch parameters as set in the launch contract, and what holding $KERN is for.
+- [Roadmap](docs/roadmap.md): what is live, what is next and what comes later, in order.
 
 ## Source
 

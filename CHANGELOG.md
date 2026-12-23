@@ -2,6 +2,9 @@
 
 ## 2026-12-23
 
+- New docs: Tokenomics (supply, market, the 3% tax split and the token's utility layers) and Roadmap (live, next and later, with the ground rules each stage ships under). Both are linked from the README documentation list.
+- GitHub profile picture set to the KERN token image.
+
 - README corrected: the "Continuous guard" item in "What KERN is" is replaced by "Live state", the on-demand model the scanner actually runs. The same correction was applied to the X bio.
 - Scan statistics now count unique findings (one per owner and finding); per-scan totals are kept separately as event counters.
 - Scan path rebuilt: the registry log pass queries tokens in groups of up to 10 contract addresses per call (52 log calls per scan instead of 416), the three discovery passes run concurrently, and the dead full-log-scan attempt against mainnet.base.org is removed. A fresh scan of the published CRITICAL case now completes in about 4 to 10 seconds through the public API.
