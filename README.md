@@ -4,23 +4,89 @@
 
 **Agent Quant Forensics.**
 
-KERN reads what an AI agent is allowed to do on Base, and cuts what it does not need.
+KERN reads what an AI agent is allowed to do on Base, and reports it against the task the agent was given.
 
-An agent that trades or operates onchain accumulates permissions over time: ERC-20 approvals, Permit2 allowances, delegated execution. Most of them are never reviewed again. KERN makes that surface visible and enforceable.
+An agent that trades or operates onchain accumulates permissions over time: ERC-20 approvals, Permit2 allowances, delegated execution. Most of them are never reviewed again. KERN makes that surface visible. It reads the live onchain state and reports what it finds. KERN is read-only: it does not cut, block or change any permission. Changing onchain state is up to the account owner.
 
 - Website: https://kern.ai.id
 - X: https://x.com/kernsecurity
 - GitHub: https://github.com/kernsecurity/kern
 
+## Run it
+
+Go to [kern.ai.id](https://kern.ai.id), paste an address on Base, and press Inspect. No wallet connection, no account, no cost. The same verdict is available as an API call:
+
+```
+GET https://kern.ai.id/api/scan?address=0xb4be85887d68a3dfdd5e9826a5b7744379fd34e4
+```
+
+![A live scan on kern.ai.id, from address entry to the CRITICAL verdict](assets/kern-scan-demo.gif)
+
+A live scan, start to verdict, of the case documented below.
+
+![The scan bar and result strip on kern.ai.id after the scan](assets/kern-scan-result.jpg)
+
+The result strip for that scan: a contract account holding 0.003143 ETH, 1 active approval, an active EIP-7702 delegation, and the verdict line: RISK CRITICAL.
+
 ## The scanner, live
+
+![The front page of kern.ai.id: scan field, live counters and the current Base block](assets/kern-hero.jpg)
+
+The front page carries the backend's own counters (scans served, unique unlimited allowances found, unique EIP-7702 delegations found) and the current Base block, served by the production API.
 
 ![A live scan result on kern.ai.id](assets/kern-live-scan.jpg)
 
 A live scan on kern.ai.id. The result strip reports the account type, its ETH balance, its active approvals and any EIP-7702 delegation, read from Base mainnet at the current block.
 
+![The inspection instrument in the lab section, opened on the worked case](assets/kern-instrument.jpg)
+
+The lab instrument, opened on the worked case: three layers (task, tools, permissions), 2 requested, 3 differences.
+
+## How a review works
+
+A review has three layers: the task the agent was given, the tools installed for it, and the permissions the address actually holds onchain. KERN lines the permissions up against the task and sorts them into three states: required, extra, missing. Extra is the finding: access the address holds that the task never asked for.
+
+![Diagram of the three layers of a review, sorted into required, extra and missing](assets/kern-diagram-layers.png)
+
+The scanner backend produces the findings: the delegation, the open approvals and the Permit2 allowances, each verified against the current onchain value, plus the verdict. The website presents those findings as the review above. The decision log then follows each permission from the original request to its current state.
+
+![The decision log for the CRITICAL case: requested, extra and missing counts with the permission traces](assets/kern-decision-log.jpg)
+
+The decision log for the case below: 2 requested, 2 extra, 1 missing.
+
+![The case report generated from the review, listing both findings with original and current states](assets/kern-report.jpg)
+
+The report the page generates from a review: each finding with its original and current state, ready to print or save as JSON.
+
+## A real case
+
+One of the first addresses KERN read on Base mainnet came back CRITICAL: `0xb4be85887d68a3dfdd5e9826a5b7744379fd34e4`. Its task profile needed one thing: read balances. What the address actually held:
+
+- Delegated execution under EIP-7702, to `0x63c0c19a282a1b52b07dd5a65b58948a07dae32b`
+- An unlimited WETH allowance to Permit2, `0x000000000022d473030f116ddee9f6b43ac78ba3`
+
+![Diagram of the gap: the task asked to read balances; the address holds delegated execution and an unlimited allowance](assets/kern-diagram-gap.png)
+
 ![Access review of a live scan](assets/kern-live-review.jpg)
 
 The access review for the same address: an EIP-7702 delegation and an unlimited WETH allowance to Permit2, each checked against the reference task profile. Verdict: CRITICAL.
+
+![The access review dial for the CRITICAL case, with both findings marked Extra](assets/kern-access-review.jpg)
+
+The full captured API responses are kept as files: the [CRITICAL case](examples/scan-critical.json) and a [LOW case](examples/scan-clean.json), an address where the scan found no open approvals and no delegation within its coverage.
+
+## Verdict levels
+
+The verdict is computed from the findings of the scan itself. The exact rules:
+
+| Level | Rule |
+| --- | --- |
+| CRITICAL | An EIP-7702 delegation is active and at least one unlimited approval is open. |
+| HIGH | At least one unlimited approval is open, or an EIP-7702 delegation is active. |
+| MEDIUM | At least one open approval exists, none of them unlimited, and no delegation is active. |
+| LOW | No open approvals and no delegation were found within the scanned coverage. |
+
+A LOW verdict is scoped to the scan coverage; the response states that coverage in its `notes` field. Full definitions: [Verdict levels](docs/verdicts.md).
 
 ## What is live
 
@@ -41,8 +107,11 @@ The access review for the same address: an EIP-7702 delegation and an unlimited 
 ## Documentation
 
 - [How the scanner works](docs/scanner.md): what a scan reads, the registry-scan method and its coverage limits, stated plainly.
+- [Methodology](docs/methodology.md): how one review is computed, step by step through the production code, including what a review does not check.
+- [EIP-7702 delegation](docs/eip-7702.md): what delegation is, how KERN detects it, and why it matters for agent wallets.
 - [API](docs/api.md): endpoints, parameters, response structure and errors, with captured production responses.
 - [Verdict levels](docs/verdicts.md): the exact rule behind CRITICAL, HIGH, MEDIUM and LOW, and what each finding means.
+- [FAQ](docs/faq.md): short answers, limited to what the product actually does.
 
 ## Source
 

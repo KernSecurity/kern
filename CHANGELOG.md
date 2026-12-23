@@ -8,6 +8,10 @@
 - Social preview added to the website: meta description, Open Graph and Twitter card tags.
 - LICENSE file added (MIT).
 - README gained a visual section with the token art and live scan captures.
+- README corrected again on audit: the intro no longer says KERN "cuts" access or makes it "enforceable". KERN is read-only; the text now says it reads live permission state and reports it, and that changing onchain state is up to the account owner.
+- GitHub pack expanded: fresh captures from the live site (front page, scan result strip, lab instrument, access review, decision log, case report, and a start-to-verdict scan GIF), the two review diagrams as PNG, a "How a review works" section and a verdict summary table in the README.
+- New docs: Methodology (a review computed step by step from the production code, with what a review does not check), EIP-7702 delegation (detection and limits), and an FAQ limited to what the product does.
+- Examples: the CRITICAL case and a LOW case, captured byte-faithful from the production API, added next to the existing scan response.
 
 ## 2026-12-22
 
