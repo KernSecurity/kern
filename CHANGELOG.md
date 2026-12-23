@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-23
+
+- README corrected: the "Continuous guard" item in "What KERN is" is replaced by "Live state", the on-demand model the scanner actually runs. The same correction was applied to the X bio.
+- Scan statistics now count unique findings (one per owner and finding); per-scan totals are kept separately as event counters.
+- Scan path rebuilt: the registry log pass queries tokens in groups of up to 10 contract addresses per call (52 log calls per scan instead of 416), the three discovery passes run concurrently, and the dead full-log-scan attempt against mainnet.base.org is removed. A fresh scan of the published CRITICAL case now completes in about 4 to 10 seconds through the public API.
+- Social preview added to the website: meta description, Open Graph and Twitter card tags.
+- LICENSE file added (MIT).
+- README gained a visual section with the token art and live scan captures.
+
 ## 2026-12-22
 
 - Project website online at kern.ai.id, with the live scan served from the production backend.
