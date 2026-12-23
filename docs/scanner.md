@@ -2,6 +2,10 @@
 
 The KERN scanner inspects one address on Base mainnet (chain id 8453) and reports the permissions that address currently grants: an EIP-7702 delegation, open ERC-20 approvals and Permit2 allowances. It is read-only. It holds no keys, signs nothing and writes nothing onchain; every result is built from reads against public Base RPC endpoints, and every reported approval is re-checked against the current onchain allowance before it is returned.
 
+![A scan running on kern.ai.id: the page reads approvals and delegations, then verifies each allowance onchain](../assets/kern-scan-progress.jpg)
+
+A scan in progress on the website. While the passes run, the page shows the state of the read; the verdict appears when the verified result returns.
+
 ## What a scan reads
 
 1. **Account code.** The code at the address shows whether the account is a contract and whether it delegates execution under EIP-7702. A delegated account returns its delegate contract in the `eip7702Delegate` field.
